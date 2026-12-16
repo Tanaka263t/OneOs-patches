@@ -23,6 +23,9 @@ jobs:
         run: |
           set +o pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+      - name: Build the guest manager
+        working-directory: OneOS-0.5.61
+        run: ./scripts/build-guest-manager.sh --debug
       - name: Build the OneOS debug APK
         working-directory: OneOS-0.5.61/app-android
         run: ./gradlew --no-daemon --max-workers=3 assembleFullDebug
